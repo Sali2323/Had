@@ -1,0 +1,29 @@
+flowchart TD
+    Start([Spuštění hry]) --> DB1[Načtení HIGH SCORE z databáze]
+    DB1 --> Menu[Zobrazení MENU s high score]
+    Menu --> Click{Kliknutí na START}
+    Click --> Game[Spuštění hry]
+    Game --> Score[Skóre = 0]
+    
+    Score --> GameLoop[Herní smyčka]
+    GameLoop --> Eat{Had sežral jídlo?}
+    Eat -->|ANO| AddScore[Skóre + 10 bodů]
+    AddScore --> Update[Aktualizace zobrazení skóre]
+    Update --> GameLoop
+    Eat -->|NE| Move[Pohyb hada]
+    Move --> Collision{Kolize?}
+    
+    Collision -->|ANO - zeď/tělo| SaveDB[(Uložení skóre do databáze)]
+    SaveDB --> CheckHS{Skóre > High Score?}
+    CheckHS -->|ANO| UpdateHS[Aktualizace HIGH SCORE]
+    CheckHS -->|NE| Reset
+    UpdateHS --> Reset[Reset hry]
+    Reset --> GameLoop
+    
+    Collision -->|NE| GameLoop
+    
+    style DB1 fill:#90EE90
+    style SaveDB fill:#90EE90
+    style Menu fill:#FFE4B5
+    style Game fill:#FFE4B5
+    style GameLoop fill:#87CEEB
